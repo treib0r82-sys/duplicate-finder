@@ -460,11 +460,6 @@ def main():
                 to_delete = sorted_paths[1:]
                 print(f"\nGruppe {idx}/{len(groups)}: {col(len(to_delete), RED)} "
                       f"Duplikat(e) werden gelöscht ...")
-                for p in to_delete:
-                    try:
-                        total_freed += p.stat().st_size
-                    except OSError:
-                        pass
             else:
                 result = show_exact_group(hash_val, paths, idx, len(groups))
                 if result is None:
